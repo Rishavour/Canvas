@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canvi</title>
+    <title>OneNote-like App</title>
     <style>
         @font-face {
           font-family: 'Roboto';
           src: url('/home/amnesia/Persistent/Tor Browser/font/RobotoCondensed-VariableFont_wght.ttf')
-        }
+          }
         /* General styles */
         body, html {
             font-family: 'Roboto', sans-serif;
@@ -22,6 +22,7 @@
             background-color: #0d0d0d; /* Dark grey canvas background */
             color: white;
         }
+
 
         .app-container {
             /* Customizable variables */
@@ -50,111 +51,111 @@
             background-repeat: repeat;
         }
 
-        /* Main toolbar styling */
-        .top-bar {
-            position: fixed;
-            transform: translate(-50%, -50%) scale(1); /* Ensure fixed scale */
-            transform-origin: top left; /* Anchor scaling at top left */
-            top: 3%;
-            left: 65%;
-            display: flex;
-            font-weight: 700;
-            background-color: #0d0d0d;
-            border: 1px solid #0d0d0d;
-            padding: 5px 2px;
-            border-radius: 5px; /* Adds rounded corners */
-            z-index: 1000;
-        }
 
-        body.dark-mode .top-bar {
-            background: #0d0d0d;
-        }
+/* Main toolbar styling */
+.top-bar {
+    position: fixed;
+    transform: translate(-50%, -50%) scale(1); /* Ensure fixed scale */
+    transform-origin: top left; /* Anchor scaling at top left */
+    top: 3%;
+    left: 65%;
+    display: flex;
+    font-weight: 700;
+    background-color: #0d0d0d;
+    border: 1px solid #0d0d0d;
+    padding: 5px 2px;
+    border-radius: 5px; /* Adds rounded corners */
+    z-index: 1000;
+}
 
-        /* Toolbar button styling with depress and pop-back effect */
-        .top-bar button, .top-bar label {
-            background: #323130;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            cursor: pointer;
-            border-radius: 4px;
-            position: relative;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
-            box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.3);
-            font-weight: 600;
-        }
+body.dark-mode .top-bar {
+    background: #0d0d0d;
+}
 
-        /* Dark mode button styling */
-        body.dark-mode .top-bar button, body.dark-mode .top-bar label {
-            background: #323130;
-        }
+/* Toolbar button styling with depress and pop-back effect */
+.top-bar button, .top-bar label {
+    background: #323130;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    position: relative;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+}
 
-        /* Hover effect for buttons */
-        .top-bar button:hover, .top-bar label:hover {
-            background-color: #555; /* Darker background on hover */
-            box-shadow: 0px 6px 7px rgba(0, 0, 0, 0.4); /* Slightly larger shadow on hover */
-            transform: translateY(-1px); /* Slight "pop-up" effect on hover */
-        }
+/* Dark mode button styling */
+body.dark-mode .top-bar button, body.dark-mode .top-bar label {
+    background: #323130;
+}
 
-        /* Depressed state when clicking */
-        .top-bar button:active, .top-bar label:active {
-            transform: translateY(2px); /* Move down slightly on click */
-            box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.2); /* Reduced shadow for pressed effect */
-        }
+/* Hover effect for buttons */
+.top-bar button:hover, .top-bar label:hover {
+    background-color: #555; /* Darker background on hover */
+    box-shadow: 0px 6px 7px rgba(0, 0, 0, 0.4); /* Slightly larger shadow on hover */
+    transform: translateY(-1px); /* Slight "pop-up" effect on hover */
+}
 
-        /* Section container for Font, Highlight, Copy, Load */
-        .top-bar .section {
-            display: flex;
-            gap: 7px;
-            align-items: center;
-        }
+/* Depressed state when clicking */
+.top-bar button:active, .top-bar label:active {
+    transform: translateY(2px); /* Move down slightly on click */
+    box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.2); /* Reduced shadow for pressed effect */
+}
 
-        /* Add vertical line between sections */
-        .top-bar .section:not(:last-child)::after {
-            content: "";
-            width: 0.5px;
-            height: 24px;
-            background-color: #ccc;
-            margin-right: 7.5px;
-        }
+/* Section container for Font, Highlight, Copy, Load */
+.top-bar .section {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
 
-        /* Toolbar button style */
-        .toolbar-btn {
-            background: #323130; /* Match toolbar background */
-            color: white;
-            border: none;
-            padding: 8px;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
-            box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.3);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+/* Add vertical line between sections */
+.top-bar .section:not(:last-child)::after {
+    content: "";
+    width: 0.5px;
+    height: 24px;
+    background-color: #ccc;
+    margin-right: 7.5px;
+}
+/* Toolbar button style */
+.toolbar-btn {
+    background: #323130; /* Match toolbar background */
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        /* Hover effect */
-        .toolbar-btn:hover {
-            background-color: #555; /* Darker background on hover */
-            box-shadow: 0px 6px 7px rgba(0, 0, 0, 0.4);
-            transform: translateY(-1px);
-        }
+/* Hover effect */
+.toolbar-btn:hover {
+    background-color: #555; /* Darker background on hover */
+    box-shadow: 0px 6px 7px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+}
 
-        /* Depressed state */
-        .toolbar-btn:active {
-            transform: translateY(2px); /* Move down slightly on click */
-            box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.2);
-        }
+/* Depressed state */
+.toolbar-btn:active {
+    transform: translateY(2px); /* Move down slightly on click */
+    box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.2);
+}
 
-        /* SVG icon style */
-        .toolbar-btn svg {
-            fill: white;
-        }
+/* SVG icon style */
+.toolbar-btn svg {
+    fill: white;
+}
+/* Prevent top-bar scaling on page zoom */
+body {
+    zoom: reset;
+}
 
-        /* Prevent top-bar scaling on page zoom */
-        body {
-            zoom: reset;
-        }
 
         /* Style for the note */
         .note {
@@ -169,12 +170,15 @@
             transition: border 0.2s; /* Smooth transition for border */
         }
 
+
         /* Add this CSS to show border when note box is focused or hovered */
         .note.focused,
         .note:hover, .note:focus-within {
             border: 2px solid #3b3a39; /* Customize the border thickness and color */
             box-shadow: 0px 2px 0px rgba(219,164,0,255); /* Optional: Add a shadow for effect */
+
         }
+
 
         /* Hide the default resize button (browser-specific) */
         .note {
@@ -203,25 +207,27 @@
             display: none; /* Hidden by default */
         }
 
+
         /* Show drag handle only when hovered or focused */
-        .note:hover .drag-handle, .note:focus-within .drag-handle {
+        .note:hover .drag-handle, .note:focus-within .drag-handle{
             display: block; /* Display when note is focused or hovered */
         }
 
         .resize-handle {
-            position: absolute;
-            top: 0px;
-            right: -3px;
-            width: 10px;
-            height: 10px;
-            background-color: #3c3c3c;
-            cursor: w-resize;
-            visibility: hidden;
+          position: absolute;
+          top: 0px;
+          right: -3px;
+          width: 10px;
+          height: 10px;
+          background-color: #3c3c3c;
+          cursor: w-resize;
+          visibility: hidden;
         }
         .note:hover .resize-handle,
         .note:focus-within .resize-handle {
-            visibility: visible;
+          visibility: visible;
         }
+
 
         /* Content inside the note */
         .note .content {
@@ -230,6 +236,7 @@
             border: none;
             outline: none;
             resize: none; /* Disable resizing for the textarea itself */
+/*            resize: vertical;*/
             background: transparent;
             font-size: 18px;
             color: #edebe9; /* White text */
@@ -238,177 +245,200 @@
             padding-top: 5px;
         }
 
-        .read-btn {
-            width: 50px;
-            height: 16px;
-            background-color: #3b3a39;
-            border: none;
-            border-radius: 50%;
-            color: white;
-            font-size: 12px;
-            cursor: pointer;
-            position: absolute;
-            right: 10px;
-            top: -4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.read-btn {
+    width: 50px;
+    height: 16px;
+    background-color: #3b3a39;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    top: -4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        .read-btn:hover {
-            background-color: #3b3a39;
-        }
+.read-btn:hover {
+    background-color: #3b3a39;
+}
 
-        /* Counter text styling */
-        .counter-text {
-            position: absolute;
-            left: 8.5px;
-            top: -3px;
-            user-select: none;
-            color: #6c6c6c;
-            font-size: 15px;
-            pointer-events: none; /* Prevent counter from capturing clicks */
-        }
+/* Image thumbnail styling */
+.thumb {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    cursor: pointer;
+    vertical-align: middle;
+    margin: 0 2px;
+}
 
-        /* General Overlay Style */
-        #speedReadingOverlay {
-            display: none;
-            position: fixed;
-            top: 0%;
-            left: 0%;
-            width: 100%;
-            height: 100%;
-            background-color: #000000; /* Black background */
-            z-index: 1000;
-            text-align: center;
-            overflow: hidden;
-        }
+.thumb::before {
+    content: "🖼️";
+    font-size: 1em;
+}
 
-        /* Content Container */
-        #speedReadingContainer {
-            position: relative;
-            top: 50%;
-            transform: translateY(-50%);
-            color: white;
-            font-size: 2rem;
-            width: 100%;
-            margin: 0 auto;
-        }
+/* Image overlay styling */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
 
-        /* Speed Reading Content Style */
-        #speedReadingContent {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 3rem;
-            white-space: nowrap;
-            overflow: hidden;
-            height: 70px;
-            position: relative;
-            padding: 10px 0;
-        }
+#overlay img {
+    max-width: 90%;
+    max-height: 90%;
+    box-shadow: 0 0 20px #000;
+}
 
-        .word.hidden {
-            display: none;
-        }
+/* General Overlay Style */
+#speedReadingOverlay {
+  display: none;
+  position: fixed;
+  top: 0%;
+  left: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: #000000; /* Black background */
+  z-index: 1000;
+  text-align: center;
+  overflow: hidden;
+}
 
-        /* Gray Lines */
-        #grayLineTop,
-        #grayLineBottom {
-            width: 100%;
-            height: 5px;
-            background-color: #383838; /* Light Gray */
-            position: relative;
-            margin: 0 auto;
-        }
+/* Content Container */
+#speedReadingContainer {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 2rem;
+  width: 100%;
+  margin: 0 auto;
+}
 
-        /* Progress Bar Style */
-        #progressBarContainer {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            height: 5px;
-            background-color: #383838; /* Gray background */
-        }
+/* Speed Reading Content Style */
+#speedReadingContent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  height: 70px;
+  position: relative;
+  padding: 10px 0;
+}
 
-        #progressBar {
-            height: 100%;
-            width: 0%;
-            background-color: #445630; /* Green progress bar */
-            transition: width 0.5s linear;
-        }
+.word.hidden {
+  display: none;
+}
 
-        /* Close button */
-        #closeBtn {
-            position: absolute;
-            top: 0.5rem;
-            right: 0.5rem; /* Spaced from the right edge of the container */
-            background: transparent;
-            border: none;
-            font-size: 1.5rem;
-            color: #aaa;
-            cursor: pointer;
-            padding: 0.25rem;
-            z-index: 2; /* Ensure it remains clickable and on top */
-            transition: color 0.3s ease;
-        }
-        #closeBtn:hover {
-            color: red;
-        }
+/* Gray Lines */
+#grayLineTop,
+#grayLineBottom {
+  width: 100%;
+  height: 5px;
+  background-color: #383838; /* Light Gray */
+  position: relative;
+  margin: 0 auto;
+}
 
-        /* Play/Pause button */
-        #pausePlayBtn {
-            position: absolute; /* Positioned relative to the container */
-            top: 0.5rem; /* Align with the close button vertically */
-            right: 2rem; /* Place to the left of the close button */
-            padding: 0.25rem;
-            font-size: 1.25rem; /* Smaller size for icons */
-            color: #aaa;
-            border: none;
-            background: transparent; /* Transparent background */
-            cursor: pointer;
-            border-radius: 50%;
-            z-index: 1; /* Lower than the close button */
-            transition: all 0.3s ease;
-        }
-        #pausePlayBtn:hover {
-            background: #555;
-            color: #ccc;
-        }
+/* Progress Bar Style */
+#progressBarContainer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 5px;
+  background-color: #383838; /* Gray background */
+}
 
-        /* Background and typography */
-        body {
-            font-family: 'Roboto', sans-serif;
-            font-size: 1.4rem;
-            background: #222;
-            color: #ddd;
-        }
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background-color: #445630; /* Green progress bar */
+  transition: width 0.5s linear;
+}
+
+/* Close button */
+#closeBtn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem; /* Spaced from the right edge of the container */
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: #aaa;
+    cursor: pointer;
+    padding: 0.25rem;
+    z-index: 2; /* Ensure it remains clickable and on top */
+    transition: color 0.3s ease;
+}
+#closeBtn:hover {
+    color: red;
+}
+
+/* Play/Pause button */
+#pausePlayBtn {
+    position: absolute; /* Positioned relative to the container */
+    top: 0.5rem; /* Align with the close button vertically */
+    right: 2rem; /* Place to the left of the close button */
+    padding: 0.25rem;
+    font-size: 1.25rem; /* Smaller size for icons */
+    color: #aaa;
+    border: none;
+    background: transparent; /* Transparent background */
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 1; /* Lower than the close button */
+    transition: all 0.3s ease;
+}
+#pausePlayBtn:hover {
+    background: #555;
+    color: #ccc;
+}
+
+/* Background and typography */
+body {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.4rem;
+    background: #222;
+    color: #ddd;
+}
     </style>
 </head>
 <body>
 <div id="fileHeader" style="text-align: left; padding: 10px">
     <div style="display: inline-block; width: 40%;">
         <input id="fileName" type="text" placeholder="Name" style="font-size: 20px; border: none; background: transparent; color: white; outline:none; font-weight: normal; width: 100%;">
+        
         <!-- Shorter line -->
-        <hr style="border: none; border-top: 1px solid #6c6c6c; margin: 5px 0; width: 280px;">
+        <hr style="border: none; border-top: 1px solid #6c6c6c; margin: 5px 0; width: 280px;"> <!-- Adjust width as needed -->
     </div>
+
     <div id="fileDateTime" style="font-size: 14px; color: #b3b0ad;"></div>
 </div>
 
 <div class="top-bar">
-    <!-- Save and Load Section -->
+    <!-- save and Load Section -->
     <div class="section">
         <button id="saveBtn">Save</button>
         <input type="file" id="loadFile" style="display:none" accept=".txt"/>
         <button id="loadBtn">Load</button>
     </div>
 
-    <div class="section">
-        <input id="noteBoxIds" type="text" placeholder="         1,1-,1-n,h,s" 
-               style="width: 30px; padding: 5px; background: #323130; color: white; border: none; outline: none; border-radius: 3px;"
-               onkeydown="if (event.key === 'Enter') document.getElementById('viewSummaryBtn').click();">
-        <button id="viewSummaryBtn" style="display: none;">♻</button>
-    </div>
+<div class="section">
+    <input id="noteBoxIds" type="text" placeholder="         1,1-,1-n,h,s" 
+           style="width: 30px; padding: 5px; background: #323130; color: white; border: none; outline: none; border-radius: 3px;"
+           onkeydown="if (event.key === 'Enter') document.getElementById('viewSummaryBtn').click();">
+    <button id="viewSummaryBtn" style="display: none;">♻</button>
+</div>
 
     <!-- Font Section -->
     <div class="section">
@@ -418,18 +448,19 @@
         <button onclick="formatText('strikethrough')"><s>S</s></button>
     </div>
 
-    <!-- Font Color Section -->
-    <div class="section">
-        <button onclick="formatText('color', '#049c75')" style="background-color: #049c75; width: 20px; height: 20px; border: none; border-radius: 50%;">&nbsp;</button>
-        <button onclick="formatText('color', '#69a4d8')" style="background-color: #69a4d8; width: 20px; height: 20px; border: none; border-radius: 50%;">&nbsp;</button>
-        <button onclick="formatText('color', '#dba400')" style="background-color: #dba400; width: 20px; height: 20px; border: none; border-radius: 50%;">&nbsp;</button>
-        <button onclick="formatText('removeColor')" style="background:black;width:20px;height:20px;border:none;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;">
-            <svg viewBox="0 0 100 100" width="24" height="24">
-                <circle cx="50" cy="50" r="45" stroke="#555555" stroke-width="8" fill="black"/>
-                <line x1="20" y1="20" x2="80" y2="80" stroke="#555555" stroke-width="12"/>
-            </svg>
-        </button>
-    </div>
+<!-- Font Color Section -->
+<div class="section">
+    <button onclick="formatText('color', '#049c75')" style="background-color: #049c75; width: 20px; height: 20px; border: none; border-radius: 50%;">&nbsp;</button>
+    <button onclick="formatText('color', '#69a4d8')" style="background-color: #69a4d8; width: 20px; height: 20px; border: none; border-radius: 50%;">&nbsp;</button>
+    <button onclick="formatText('color', '#dba400')" style="background-color: #dba400; width: 20px; height: 20px; border: none; border-radius: 50%;">&nbsp;</button>
+
+    <button onclick="formatText('removeColor')" style="background:black;width:20px;height:20px;border:none;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;">
+      <svg viewBox="0 0 100 100" width="24" height="24">
+        <circle cx="50" cy="50" r="45" stroke="#555555" stroke-width="8" fill="black"/>
+        <line x1="20" y1="20" x2="80" y2="80" stroke="#555555" stroke-width="12"/>
+      </svg>
+    </button>
+</div>
 
     <!-- Font Size Section -->
     <div class="section">
@@ -437,45 +468,50 @@
         <button onclick="adjustFontSize('decrease')" style="font-size: 15px;"><b>-</b></button>
     </div>
 
-    <div class="section">
-        <!-- Superscript Button -->
-        <button onclick="formatText('superscript')" title="Superscript" 
-                style="background: ; width: 26px; height: 26px; border: none; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 5px; cursor: pointer;">
-            <svg viewBox="0 0 100 100" width="16" height="16">
-                <text x="18" y="70" fill="#ffffff" font-size="80" font-weight="bold">x²</text>
-            </svg>
-        </button>
-        <!-- Subscript Button -->
-        <button onclick="formatText('subscript')" title="Subscript" 
-                style="background: #323130; width: 26px; height: 26px; border: none; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 5px; cursor: pointer;">
-            <svg viewBox="0 0 100 100" width="16" height="16">
-                <text x="18" y="70" fill="#ffffff" font-size="80" font-weight="bold">x₂</text>
-            </svg>
-        </button>
-    </div>
+<div class="section">
+    <!-- Superscript Button -->
+    <button onclick="formatText('superscript')" title="Superscript" 
+            style="background: ; width: 26px; height: 26px; border: none; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 5px; cursor: pointer;">
+        <svg viewBox="0 0 100 100" width="16" height="16">
+            <text x="18" y="70" fill="#ffffff" font-size="80" font-weight="bold">x²</text>
+        </svg>
+    </button>
 
-    <!-- Master remover button -->
-    <div class="section">
-        <button onclick="formatText('removeAllFormatting')" 
-                style="background: black; width: 20px; height: 20px; border: none; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer;"
-                title="Clear all formatting">
-            <svg viewBox="0 0 100 100" width="24" height="24">
-                <circle cx="50" cy="50" r="45" stroke="#801818" stroke-width="8" fill="black"/>
-                <line x1="20" y1="20" x2="80" y2="80" stroke="#801818" stroke-width="12"/>
-            </svg>
-        </button>
-    </div>
+    <!-- Subscript Button -->
+    <button onclick="formatText('subscript')" title="Subscript" 
+            style="background: #323130; width: 26px; height: 26px; border: none; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 5px; cursor: pointer;">
+        <svg viewBox="0 0 100 100" width="16" height="16">
+            <text x="18" y="70" fill="#ffffff" font-size="80" font-weight="bold">x₂</text>
+        </svg>
+    </button>
 </div>
 
-<div class="app-container" id="appContainer"></div>
+<!-- Master remover button -->
+<div class="section">
+    <button onclick="formatText('removeAllFormatting')" 
+            style="background: black; width: 20px; height: 20px; border: none; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer;"
+            title="Clear all formatting">
+        <svg viewBox="0 0 100 100" width="24" height="24">
+            <circle cx="50" cy="50" r="45" stroke="#801818" stroke-width="8" fill="black"/>
+            <line x1="20" y1="20" x2="80" y2="80" stroke="#801818" stroke-width="12"/>
+        </svg>
+    </button>
+</div>
+</div>
+
+    <div class="app-container" id="appContainer"></div>
+
 <div id="summaryOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 2000;">
     <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50%; max-width: 600px; padding: 20px; background: #1d1d1d; border-radius: 8px; text-align: center; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);">
         <!-- Note Box Number -->
         <div id="noteInfo" style="font-size: 24px; font-weight: bold; color: #d1d1d1; margin-bottom: 10px;"></div>
+        
         <!-- Sentence Type -->
         <div id="sentenceType" style="font-size: 16px; color: #69a4d8; margin-bottom: 10px;"></div>
+        
         <!-- Content Display -->
         <div id="summaryContent" style="font-size: 22px; color: white; background: #262626; padding: 20px; border-radius: 5px; text-align: center; overflow-y: auto; max-height: 300px; line-height: 1.6;"></div>
+        
         <!-- Control Buttons -->
         <div style="display: flex; justify-content: center; gap: 8px; margin-top: 15px;">
             <!-- Previous Button -->
@@ -511,659 +547,951 @@
         </div>
     </div>
 </div>
+
 <div id="speedReadingOverlay" style="display:none;">
     <button id="pausePlayBtn" onclick="togglePausePlay()">⚫</button>
     <button id="closeBtn" onclick="closeSpeedReading()">×</button>
-    <div id="speedReadingContainer">
-        <div id="grayLineTop"></div>
-        <div id="speedReadingContent"></div>
-        <div id="grayLineBottom"></div>
-        <div id="progressBarContainer">
-            <div id="progressBar"></div>
-        </div>
+  <div id="speedReadingContainer">
+    <div id="grayLineTop"></div>
+    <div id="speedReadingContent"></div>
+    <div id="grayLineBottom"></div>
+    <div id="progressBarContainer">
+      <div id="progressBar"></div>
     </div>
+  </div>
 </div>
 
-<script>
-    function updateDateTime() {
-        const now = new Date();
-        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        const timeOptions = { hour: '2-digit', minute: '2-digit' };
-        const formattedDate = now.toLocaleDateString('en-US', dateOptions);
-        const formattedTime = now.toLocaleTimeString('en-US', timeOptions);
-        document.getElementById('fileDateTime').innerText = `${formattedDate} ${formattedTime}`;
-    }
+<!-- Image overlay for viewing -->
+<div id="overlay" onclick="this.style.display='none'"><img></div>
 
-    updateDateTime();
+    <script>
+        // Image viewer variables
+        let overlay = document.getElementById("overlay");
+        let big = overlay.querySelector("img");
+        let images = [];
+        let current = 0;
 
-    function formatText(command, color = null) {
-        if (command === 'highlight' && color) {
-            document.execCommand('backColor', false, color);
-        } else if (command === 'color' && color) {
-            document.execCommand('foreColor', false, color);
-        } else if (command === 'removeHighlight') {
-            document.execCommand('backColor', false, 'transparent');
-        } else if (command === 'removeColor') {
-            document.execCommand('foreColor', false, '#edebe9');
-        } else if (command === 'removeAllFormatting') {
-            const selection = window.getSelection();
-            const range = selection.getRangeAt(0);
-            document.execCommand('removeFormat', false, null);
-            document.execCommand('backColor', false, 'transparent');
-            document.execCommand('foreColor', false, '#edebe9');
-            const container = range.commonAncestorContainer;
-            const parentElement = container.nodeType === 3 ? container.parentElement : container;
-            const elementsToReset = parentElement.getElementsByTagName('*');
-            for (let element of elementsToReset) {
-                if (range.intersectsNode(element)) {
-                    element.style.fontSize = '';
-                    element.style.lineHeight = '';
-                    element.style.marginTop = '';
-                    element.style.marginBottom = '';
-                    element.style.padding = '';
-                }
-            }
-            cleanupNestedSpans();
-            const textNodes = [];
-            const walker = document.createTreeWalker(
-                parentElement,
-                NodeFilter.SHOW_TEXT,
-                node => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
-            );
-            while (walker.nextNode()) {
-                textNodes.push(walker.currentNode);
-            }
-            textNodes.forEach(node => {
-                node.textContent = node.textContent.replace(/\s+/g, ' ');
-            });
-            selection.removeAllRanges();
-            selection.addRange(range);
-            document.execCommand('removeFormat', false, null);
-        } else if (command === 'superscript' || command === 'subscript') {
-            document.execCommand(command, false, null);
-            const selection = window.getSelection();
-            const range = selection.getRangeAt(0);
-            const selectedText = range.commonAncestorContainer;
-            let span;
-            if (selectedText.nodeType === 3) {
-                span = document.createElement('span');
-                range.surroundContents(span);
-            } else {
-                span = selectedText;
-            }
-            span.style.fontSize = '10px';
-        } else {
-            document.execCommand(command, false, null);
+        function updateDateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const timeOptions = { hour: '2-digit', minute: '2-digit' };
+            
+            const formattedDate = now.toLocaleDateString('en-US', dateOptions);
+            const formattedTime = now.toLocaleTimeString('en-US', timeOptions);
+            
+            document.getElementById('fileDateTime').innerText = `${formattedDate} ${formattedTime}`;
         }
-    }
 
-    document.body.classList.add('dark-mode');
+        // Call this function when the page loads
+        updateDateTime();
 
-    document.getElementById('appContainer').addEventListener('click', function(event) {
-        if (event.target === this) {
-            const rect = this.getBoundingClientRect();
-            const x = event.clientX - rect.left + this.scrollLeft;
-            const y = event.clientY - rect.top + this.scrollTop;
-            createCursorPlaceholder(x, y);
-        }
-    });
-
-    function createCursorPlaceholder(x, y) {
-        removePlaceholder();
-        const cursorOffsetX = 0;
-        const cursorOffsetY = 10;
-        const placeholder = document.createElement('div');
-        placeholder.contentEditable = true;
-        placeholder.className = 'note-placeholder';
-        placeholder.style.position = 'absolute';
-        placeholder.style.left = `${x - cursorOffsetX}px`;
-        placeholder.style.top = `${y - cursorOffsetY}px`;
-        placeholder.style.height = '20px';
-        placeholder.style.width = '20px';
-        placeholder.style.border = '1px solid transparent';
-        placeholder.style.outline = 'none';
-        placeholder.style.padding = '0';
-        document.getElementById('appContainer').appendChild(placeholder);
-        placeholder.addEventListener('input', function () {
-            if (placeholder.textContent.trim().length > 0) {
-                const content = placeholder.textContent.trim();
-                createNoteBox(x, y, content);
-                placeholder.remove();
+        // Image viewer functions
+        function openImage(imageSrc) {
+            let index = images.indexOf(imageSrc);
+            if (index === -1) {
+                images.push(imageSrc);
+                index = images.length - 1;
             }
-        });
-        placeholder.addEventListener('blur', function () {
-            if (placeholder.textContent.trim().length === 0) {
-                removePlaceholder();
-            }
-        });
-        setTimeout(() => {
-            placeholder.focus();
-            placeCaretAtEnd(placeholder);
-        }, 0);
-    }
-
-    function removePlaceholder() {
-        const existingPlaceholder = document.querySelector('.note-placeholder');
-        if (existingPlaceholder) {
-            existingPlaceholder.remove();
+            
+            current = index;
+            big.src = images[current];
+            overlay.style.display = "flex";
         }
-    }
 
-    function tabKeyHandler(event) {
-        if (event.key === 'Tab') {
-            event.preventDefault();
-            document.execCommand('insertText', false, '        ');
-        }
-    }
-
-    let boxCounter = 1;
-
-    function createNoteBox(x, y, contentText = '', width = null, height = null) {
-        const boxOffsetX = 10;
-        const boxOffsetY = 21;
-        const note = document.createElement('div');
-        note.className = 'note';
-        note.style.position = 'absolute';
-        note.style.left = `${x - boxOffsetX}px`;
-        note.style.top = `${y - boxOffsetY}px`;
-        note.style.border = 'none';
-        note.style.width = '300px';
-        if (width) note.style.width = `${width}px`;
-        if (height) note.style.height = `${height}px`;
-
-        const dragHandle = document.createElement('div');
-        dragHandle.className = 'drag-handle';
-        dragHandle.innerHTML = `<button class="read-btn" onclick="startSpeedReading(this)">></button>`;
-
-        const handleContent = document.createElement('div');
-        handleContent.style.display = 'flex';
-        handleContent.style.justifyContent = 'space-between';
-        handleContent.style.alignItems = 'center';
-        handleContent.style.width = '100%';
-
-        const formatDate = (date) => {
-            const hours = date.getHours();
-            const minutes = date.getMinutes();
-            const min60 = minutes.toString().padStart(2, '0');
-            const day = date.getDate();
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            const month = months[date.getMonth()];
-            const year = date.getFullYear() % 100;
-            return `${hours}:${min60} ${day}${month}${year}`;
-        };
-
-        const dateSpan = document.createElement('span');
-        dateSpan.style.color = '#B6B6B6';
-        dateSpan.style.fontSize = '11px';
-        dateSpan.style.padding = '0 8px';
-        dateSpan.style.position = 'absolute';
-        dateSpan.style.right = '55px';
-        dateSpan.style.top = '-2px';
-        const now = new Date();
-        dateSpan.textContent = formatDate(now);
-        handleContent.appendChild(dateSpan);
-        dragHandle.appendChild(handleContent);
-
-        const content = document.createElement('div');
-        content.className = 'content';
-        content.contentEditable = true;
-        content.addEventListener('input', () => {
-            if (!content.querySelector('.counter-text')) {
-                const counter = createCounterSpan(boxCounter - 1);
-                content.insertBefore(counter, content.firstChild);
-            }
-            autoResize(content);
-        });
-        content.addEventListener('blur', () => checkAndRemoveIfEmpty(note));
-
-        content.addEventListener('keydown', (e) => {
-            const selection = window.getSelection();
-            if (selection.rangeCount === 0) return;
-            const range = selection.getRangeAt(0);
-            const counter = content.querySelector('.counter-text');
-
-            if (counter) {
-                const counterRange = document.createRange();
-                counterRange.selectNode(counter);
-                // Check if cursor is before or at the counter
-                if (range.compareBoundaryPoints(Range.START_TO_END, counterRange) <= 0) {
+        // Global function to rebind image thumbnails
+        function rebindThumbs() {
+            document.querySelectorAll('.thumb').forEach(thumb => {
+                thumb.onclick = null; // Remove existing handler
+                
+                thumb.onclick = function(e) {
                     e.preventDefault();
-                    const newRange = document.createRange();
-                    newRange.setStartAfter(counter);
-                    newRange.collapse(true);
-                    selection.removeAllRanges();
-                    selection.addRange(newRange);
-                    // Handle Ctrl+Del explicitly
-                    if (e.ctrlKey && e.key === 'Delete') {
-                        // Find the next word after the counter
-                        const nextNode = counter.nextSibling;
-                        if (nextNode && nextNode.nodeType === Node.TEXT_NODE) {
-                            const text = nextNode.textContent;
-                            const wordEnd = text.search(/\s|$/);
-                            const endOffset = wordEnd === -1 ? text.length : wordEnd;
-                            if (endOffset > 0) {
-                                const deleteRange = document.createRange();
-                                deleteRange.setStart(nextNode, 0);
-                                deleteRange.setEnd(nextNode, endOffset);
-                                deleteRange.deleteContents();
-                                autoResize(content);
-                            }
-                        }
-                        return;
+                    e.stopPropagation();
+                    const imageSrc = this.dataset.src;
+                    if (imageSrc) {
+                        openImage(imageSrc);
                     }
+                };
+            });
+        }
+
+        // Handle paste events for images
+        document.addEventListener("paste", e => {
+            let hasImage = false;
+            
+            [...e.clipboardData.items].forEach(item => {
+                if (item.type.startsWith("image")) {
+                    hasImage = true;
+                    
+                    const file = item.getAsFile();
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        const imageSrc = event.target.result; // Base64 data URL
+                        
+                        // Create thumbnail HTML instead of full image
+                        const thumbHtml = `<span class="thumb" data-src="${imageSrc}"></span>&nbsp;`;
+                        
+                        // Insert thumbnail at cursor position
+                        document.execCommand('insertHTML', false, thumbHtml);
+                        
+                        // Add to images array for navigation
+                        if (!images.includes(imageSrc)) {
+                            images.push(imageSrc);
+                        }
+                        
+                        // Rebind click handlers
+                        rebindThumbs();
+                        
+                        // Auto-resize the content
+                        const focusedContent = document.querySelector('.content:focus');
+                        if (focusedContent) {
+                            autoResize(focusedContent);
+                        }
+                    };
+                    
+                    reader.readAsDataURL(file); // Convert to base64
+                }
+            });
+            
+            if (hasImage) {
+                e.preventDefault(); // Prevent default image insertion
+            }
+        });
+
+        // Keyboard navigation for image overlay
+        document.addEventListener("keydown", e => {
+            if (overlay.style.display === "flex") {
+                if (e.key === "Escape") overlay.style.display = "none";
+                if (e.key === "ArrowRight") {
+                    current = (current + 1) % images.length;
+                    big.src = images[current];
+                }
+                if (e.key === "ArrowLeft") {
+                    current = (current - 1 + images.length) % images.length;
+                    big.src = images[current];
                 }
             }
-            tabKeyHandler(e);
         });
 
-        content.addEventListener('mousedown', (e) => {
-            const counter = content.querySelector('.counter-text');
-            if (counter) {
-                const isCounterClick = e.target === counter || counter.contains(e.target);
-                if (isCounterClick) {
-                    e.preventDefault();
-                    requestAnimationFrame(() => {
-                        const selection = window.getSelection();
-                        const range = document.createRange();
-                        range.setStartAfter(counter);
-                        range.collapse(true);
-                        selection.removeAllRanges();
-                        selection.addRange(range);
-                    });
-                }
-            }
-        });
-
-        function createCounterSpan(number) {
-            const counterText = document.createElement('span');
-            counterText.className = 'counter-text';
-            counterText.contentEditable = false;
-            counterText.textContent = `#${number} `;
-            counterText.style.position = 'absolute';
-            counterText.style.left = '8.5px';
-            counterText.style.top = '-3px';
-            counterText.style.userSelect = 'none';
-            counterText.style.color = '#6c6c6c';
-            counterText.style.fontSize = '15px';
-            return counterText;
-        }
-
-        if (contentText) {
-            content.innerHTML = decodeHtml(contentText);
-            if (!content.querySelector('.counter-text')) {
-                const counterSpan = createCounterSpan(boxCounter);
-                content.insertBefore(counterSpan, content.firstChild);
-            }
-        } else {
-            const counterSpan = createCounterSpan(boxCounter);
-            content.appendChild(counterSpan);
-        }
-
-        boxCounter++;
-
-        const resizeHandle = document.createElement('div');
-        resizeHandle.className = 'resize-handle';
-        note.appendChild(resizeHandle);
-        note.appendChild(dragHandle);
-        note.appendChild(content);
-        document.getElementById('appContainer').appendChild(note);
-        makeDraggable(note, dragHandle);
-
-        setTimeout(() => {
-            content.focus();
-            placeCaretAtEnd(content);
-        }, 0);
-
-        autoResize(content);
-
-        let isResizing = false;
-        let startX, startWidth;
-        resizeHandle.addEventListener('mousedown', (e) => {
-            isResizing = true;
-            startX = e.clientX;
-            startWidth = parseInt(note.style.width);
-            document.body.style.cursor = 'w-resize';
-            e.preventDefault();
-        });
-
-        const onMouseMove = (e) => {
-            if (isResizing) {
-                const newWidth = startWidth + (e.clientX - startX);
-                note.style.width = `${Math.max(newWidth, 100)}px`;
-                expandContainer({ target: note });
-                autoResize(content);
-            }
-        };
-
-        const onMouseUp = () => {
-            if (isResizing) {
-                isResizing = false;
-                document.body.style.cursor = '';
-            }
-        };
-
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-        return note;
-    }
-
-    function checkAndRemoveIfEmpty(note) {
-        const content = note.querySelector('.content');
-        const strippedContent = content.innerHTML.replace(/<br\s*\/?>|&nbsp;/g, '').trim();
-        const counterText = content.querySelector('.counter-text');
-        const contentWithoutCounter = strippedContent.replace(counterText.outerHTML, '').trim();
-        if (!contentWithoutCounter) {
-            note.remove();
-            updateBoxCounters();
-        }
-    }
-
-    function updateBoxCounters() {
-        let currentCounter = 1;
-        document.querySelectorAll('.note .content .counter-text').forEach(counter => {
-            counter.textContent = `#${currentCounter} `;
-            currentCounter++;
-        });
-        boxCounter = currentCounter;
-    }
-
-    function autoResize(content) {
-        content.style.height = 'auto';
-        const newHeight = Math.max(content.scrollHeight, parseFloat(window.getComputedStyle(content).minHeight) || 0);
-        content.style.height = `${newHeight + 3}px`;
-        if (content.parentElement) {
-            content.parentElement.style.height = `${newHeight}px`;
-        }
-    }
-
-    function placeCaretAtEnd(el) {
-        const range = document.createRange();
+        // Toolbar buttons for formatting (bold and italic)
+function formatText(command, color = null) {
+    if (command === 'highlight' && color) {
+        document.execCommand('backColor', false, color); // Highlight text
+    } else if (command === 'color' && color) {
+        document.execCommand('foreColor', false, color); // Change text color
+    } else if (command === 'removeHighlight') {
+        document.execCommand('backColor', false, 'transparent'); // Remove highlight
+    } else if (command === 'removeColor') {
+        document.execCommand('foreColor', false, '#edebe9'); // Reset text color
+    } else if (command === 'removeAllFormatting') {
+        // Store selection
         const selection = window.getSelection();
-        range.selectNodeContents(el);
-        range.collapse(false);
+        const range = selection.getRangeAt(0);
+
+        // Remove all basic formatting
+        document.execCommand('removeFormat', false, null);
+        document.execCommand('backColor', false, 'transparent');
+        document.execCommand('foreColor', false, '#edebe9');
+
+        // Reset font size and spacing in the selected range
+        const container = range.commonAncestorContainer;
+        const parentElement = container.nodeType === 3 ? container.parentElement : container;
+
+        // Find all elements with font size or spacing styling within the selection
+        const elementsToReset = parentElement.getElementsByTagName('*');
+        for (let element of elementsToReset) {
+            if (range.intersectsNode(element)) {
+                element.style.fontSize = '';
+                element.style.lineHeight = '';
+                element.style.marginTop = '';
+                element.style.marginBottom = '';
+                element.style.padding = '';
+            }
+        }
+
+        // Clean up nested spans using the existing utility function
+        cleanupNestedSpans();
+
+        // Normalize spaces
+        const textNodes = [];
+        const walker = document.createTreeWalker(
+            parentElement,
+            NodeFilter.SHOW_TEXT,
+            node => range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        );
+
+        while (walker.nextNode()) {
+            textNodes.push(walker.currentNode);
+        }
+
+        textNodes.forEach(node => {
+            node.textContent = node.textContent.replace(/\s+/g, ' ');
+        });
+
+        // Restore selection
         selection.removeAllRanges();
         selection.addRange(range);
-    }
+        document.execCommand('removeFormat', false, null);
 
-    const resizeObserver = new ResizeObserver((entries) => {
-        entries.forEach(entry => {
-            const note = entry.target;
-            const content = note.querySelector('.content');
-            autoResize(content);
-        });
-    });
+    }  else if (command === 'superscript' || command === 'subscript') {
+        // Apply the superscript/subscript command
+        document.execCommand(command, false, null);
 
-    function adjustHeight(event) {
-        const content = event.target;
-        content.style.height = 'auto';
-        content.parentElement.style.height = `${content.scrollHeight + 10}px`;
-    }
+        // Now shrink the font size of the selected text to 10px
+        const selection = window.getSelection(); // Add this missing declaration
+        const range = selection.getRangeAt(0);
+        const selectedText = range.commonAncestorContainer;
 
-    function removeIfEmpty(event) {
-        const content = event.target;
-        const strippedContent = content.innerHTML.replace(/<br\s*\/?>|&nbsp;/g, '').trim();
-        if (!strippedContent) {
-            content.parentElement.remove();
+        let span;
+        if (selectedText.nodeType === 3) {
+            // If the selected text is a text node, wrap it in a span
+            span = document.createElement('span');
+            range.surroundContents(span);
+        } else {
+            // If it's already an element, use that element
+            span = selectedText;
         }
-    }
 
-    function removeEmptyNotes() {
-        const notes = document.querySelectorAll('.note');
-        notes.forEach(note => {
-            const content = note.querySelector('.content');
-            const strippedContent = content.innerHTML.replace(/<br\s*\/?>|&nbsp;/g, '').trim();
-            if (!strippedContent) {
-                note.remove();
+        // Apply the smaller font size
+        span.style.fontSize = '10px';
+    } else {
+        document.execCommand(command, false, null); // For other commands like bold, italic, underline, etc.
+    }
+}
+
+        // Set dark mode by default and check the toggle
+        document.body.classList.add('dark-mode');  // Enable dark mode by default
+
+        document.getElementById('appContainer').addEventListener('click', function(event) {
+            if (event.target === this) {
+                const rect = this.getBoundingClientRect();
+                const x = event.clientX - rect.left + this.scrollLeft;
+                const y = event.clientY - rect.top + this.scrollTop;
+
+                // Create a placeholder (cursor effect) that turns into a note when typing
+                createCursorPlaceholder(x, y);
             }
-        });
-    }
-
-    function expandContainer(event) {
-        const note = event.target;
-        const rect = note.getBoundingClientRect();
-        const container = document.getElementById('appContainer');
-        if (rect.right > container.clientWidth || rect.bottom > container.clientHeight) {
-            container.style.width = `${Math.max(container.clientWidth, rect.right + 50)}px`;
-            container.style.height = `${Math.max(container.clientHeight, rect.bottom + 50)}px`;
-        }
-    }
-
-    function makeDraggable(element, handle) {
-        let isDragging = false;
-        let startX, startY, startLeft, startTop;
-        handle.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            startX = e.clientX;
-            startY = e.clientY;
-            startLeft = parseInt(element.style.left);
-            startTop = parseInt(element.style.top);
-            document.addEventListener('mousemove', onMouseMove);
-            document.addEventListener('mouseup', onMouseUp);
-            e.preventDefault();
         });
 
-        function onMouseMove(e) {
-            if (!isDragging) return;
-            element.style.left = `${startLeft + (e.clientX - startX)}px`;
-            element.style.top = `${startTop + (e.clientY - startY)}px`;
-        }
+        // Create a temporary cursor-like placeholder
+        function createCursorPlaceholder(x, y) {
+            // Remove existing placeholders if any
+            removePlaceholder();
 
-        function onMouseUp() {
-            isDragging = false;
-            document.removeEventListener('mousemove', onMouseMove);
-            document.removeEventListener('mouseup', onMouseUp);
-            expandContainer({ target: element });
-        }
-    }
+            // Offset for the cursor placeholder
+            const cursorOffsetX = 0;   // Adjust for cursor placement, move slightly left
+            const cursorOffsetY = 10;  // Adjust for cursor placement, move slightly upward
 
-    function adjustFontSize(action) {
-        const selection = window.getSelection();
-        if (selection.rangeCount > 0) {
-            const range = selection.getRangeAt(0);
-            let span;
-            const existingSpan = range.commonAncestorContainer.parentElement;
-            if (existingSpan && existingSpan.tagName === 'SPAN') {
-                span = existingSpan;
-            } else {
-                span = document.createElement('span');
-                span.style.whiteSpace = 'pre-wrap';
-                range.surroundContents(span);
-            }
-            const currentSize = window.getComputedStyle(span).fontSize;
-            const newSize = action === 'increase' 
-                ? (parseInt(currentSize) + 2) 
-                : (parseInt(currentSize) - 2);
-            const computedStyle = window.getComputedStyle(span);
-            const originalLineHeightRatio = parseFloat(computedStyle.lineHeight) / parseFloat(computedStyle.fontSize) || 1.2;
-            span.style.fontSize = `${newSize}px`;
-            span.style.lineHeight = `${newSize * originalLineHeightRatio}px`;
-            if (computedStyle.marginTop !== '0px') {
-                const marginTopRatio = parseFloat(computedStyle.marginTop) / parseFloat(currentSize);
-                span.style.marginTop = `${newSize * marginTopRatio}px`;
-            }
-            if (computedStyle.marginBottom !== '0px') {
-                const marginBottomRatio = parseFloat(computedStyle.marginBottom) / parseFloat(currentSize);
-                span.style.marginBottom = `${newSize * marginBottomRatio}px`;
-            }
-            const newRange = document.createRange();
-            const spanTextNode = span.firstChild;
-            if (spanTextNode) {
-                newRange.setStart(spanTextNode, 0);
-                newRange.setEnd(spanTextNode, spanTextNode.length);
-            }
-            selection.removeAllRanges();
-            selection.addRange(newRange);
-            const editableContainer = document.querySelector('[contenteditable="true"]');
-            if (editableContainer) {
-                requestAnimationFrame(() => {
-                    autoResize(editableContainer);
-                });
-                setTimeout(() => {
-                    autoResize(editableContainer);
-                }, 50);
-            }
-        }
-    }
+            // Create a hidden input field as a placeholder
+            const placeholder = document.createElement('div');
+            placeholder.contentEditable = true;
+            placeholder.className = 'note-placeholder';
+            placeholder.style.position = 'absolute';
+            placeholder.style.left = `${x - cursorOffsetX}px`;  // Apply cursor offset
+            placeholder.style.top = `${y - cursorOffsetY}px`;   // Apply cursor offset
+            placeholder.style.height = '20px';  // Small height for cursor effect
+            placeholder.style.width = '20px';   // Small width for cursor effect
+            placeholder.style.border = '1px solid transparent'; // Invisible border initially
+            placeholder.style.outline = 'none';  // No outline
+            placeholder.style.padding = '0';     // No padding
 
-    function cleanupNestedSpans() {
-        const editableContainer = document.querySelector('[contenteditable="true"]');
-        if (!editableContainer) return;
-        const nestedSpans = editableContainer.querySelectorAll('span span');
-        nestedSpans.forEach(span => {
-            const parentSpan = span.parentElement;
-            if (parentSpan.tagName === 'SPAN') {
-                parentSpan.style.fontSize = span.style.fontSize;
-                parentSpan.style.lineHeight = span.style.lineHeight;
-                while (span.firstChild) {
-                    parentSpan.insertBefore(span.firstChild, span);
+            document.getElementById('appContainer').appendChild(placeholder);
+
+            // Listen for input to turn this into a note box when typing starts
+            placeholder.addEventListener('input', function () {
+                if (placeholder.textContent.trim().length > 0) {
+                    const content = placeholder.textContent.trim();
+
+                    // Call to create the note box after typing starts
+                    createNoteBox(x, y, content);  // Use the original coordinates (before offset)
+
+                    // Remove placeholder after input
+                    placeholder.remove();  // Remove the placeholder
                 }
-                span.remove();
-            }
-        });
-    }
+            });
 
-    const box = document.getElementById("appContainer");
-    box.addEventListener("keydown", function(e) {
-        if (e.key === "Tab") {
-            e.preventDefault();
-            const start = this.selectionStart;
-            const end = this.selectionEnd;
-            this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
-            this.selectionStart = this.selectionEnd = start + 4;
+            // Remove placeholder on blur if no content is entered
+            placeholder.addEventListener('blur', function () {
+                if (placeholder.textContent.trim().length === 0) {
+                    removePlaceholder();
+                }
+            });
+
+            // Defer the focus to ensure the caret is correctly placed
+            setTimeout(() => {
+                placeholder.focus();  // Focus to show the typing cursor
+                placeCaretAtEnd(placeholder); // Ensure caret is placed at the end
+            }, 0);  // Defer the focus slightly to avoid race conditions
         }
-    });
 
-    document.getElementById('saveBtn').addEventListener('click', () => {
-        const notes = document.querySelectorAll('.note');
-        const fileName = document.getElementById('fileName').value.trim() || 'Untitled';
-        const now = new Date();
-        const year = now.getFullYear();
-        const month = String(now.getMonth() + 1).padStart(2, '0');
-        const day = String(now.getDate()).padStart(2, '0');
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        const dateTimePostfix = `${year}-${month}-${day}_${hours}-${minutes}`;
-        const finalFileName = `${fileName}_${dateTimePostfix}`;
-        const boxOffsetX = 10;
-        const boxOffsetY = 21;
-        let data = `${fileName}\n`;
-        notes.forEach(note => {
-            const content = note.querySelector('.content').innerHTML.trim();
-            if (content) {
-                const left = parseFloat(note.style.left.replace('px', ''));
-                const top = parseFloat(note.style.top.replace('px', ''));
-                const width = parseFloat(note.style.width.replace('px', ''));
-                const height = parseFloat(note.style.height.replace('px', ''));
-                const creationDate = note.querySelector('.drag-handle span').textContent;
-                const adjustedLeft = left + boxOffsetX;
-                const adjustedTop = top + boxOffsetY;
-                data += `${adjustedLeft},${adjustedTop},${width},${height},${creationDate},${encodeHtml(content)}\n`;
+        // Remove the placeholder if it exists
+        function removePlaceholder() {
+            const existingPlaceholder = document.querySelector('.note-placeholder');
+            if (existingPlaceholder) {
+                existingPlaceholder.remove();
             }
-        });
-        const blob = new Blob([data], { type: 'text/plain' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = `${finalFileName}.txt`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        }
+
+        // Function to handle "Tab" key inside contentEditable for indenting
+        function tabKeyHandler(event) {
+            if (event.key === 'Tab') {
+                event.preventDefault();
+
+                // Insert four spaces (adjust number of spaces as desired)
+                document.execCommand('insertText', false, '        ');
+            }
+        }
+
+let boxCounter = 1; // Initialize the counter for boxes
+
+function createNoteBox(x, y, contentText = '', width = null, height = null) {
+    const boxOffsetX = 10;
+    const boxOffsetY = 21;
+
+    const note = document.createElement('div');
+    note.className = 'note';
+    note.style.position = 'absolute';
+    note.style.left = `${x - boxOffsetX}px`;
+    note.style.top = `${y - boxOffsetY}px`;
+    note.style.border = 'none';
+    note.style.width = '300px';
+
+    if (width) note.style.width = `${width}px`;
+    if (height) note.style.height = `${height}px`;
+
+    const dragHandle = document.createElement('div');
+    dragHandle.className = 'drag-handle';
+    dragHandle.innerHTML = `<button class="read-btn" onclick="startSpeedReading(this)">></button>`;
+
+    // Create a container for the date and read button
+    const handleContent = document.createElement('div');
+    handleContent.style.display = 'flex';
+    handleContent.style.justifyContent = 'space-between';
+    handleContent.style.alignItems = 'center';
+    handleContent.style.width = '100%';
+    
+    // Format date as "10pm-22Nov2024"
+    const formatDate = (date) => {
+        const hours = date.getHours();
+        const minutes = date.getMinutes(); // Extracts minutes
+        const min60 = minutes.toString().padStart(2, '0');
+        const day = date.getDate();
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const month = months[date.getMonth()];
+        const year = date.getFullYear() % 100; //last two digits
+        return `${hours}:${min60} ${day}${month}${year}`;
+    };
+    
+    // Add creation date
+    const dateSpan = document.createElement('span');
+    dateSpan.style.color = '#B6B6B6'; // Off-white color
+    dateSpan.style.fontSize = '11px';
+    dateSpan.style.padding = '0 8px';
+    dateSpan.style.position = 'absolute';
+    dateSpan.style.right= '55px';
+    dateSpan.style.top = '-2px';
+    
+    const now = new Date();
+    dateSpan.textContent = formatDate(now);
+    
+    // Append elements to handle content
+    handleContent.appendChild(dateSpan);
+    dragHandle.appendChild(handleContent);
+
+    const content = document.createElement('div');
+    content.className = 'content';
+
+    content.contentEditable = true;
+    content.addEventListener('input', () => {
+        // Ensure counter is always present
+        if (!content.querySelector('.counter-text')) {
+            const counter = createCounterSpan(boxCounter - 1);
+            content.insertBefore(counter, content.firstChild);
+        }
+        autoResize(content);
+        
+        // Rebind image thumbnails after content changes
+        rebindThumbs();
     });
 
-    document.getElementById('loadBtn').addEventListener('click', () => {
-        document.getElementById('loadFile').click();
+    content.addEventListener('blur', () => checkAndRemoveIfEmpty(note));
+
+    // Handle keydown events
+    content.addEventListener('keydown', (e) => {
+        const selection = window.getSelection();
+        const range = selection.getRangeAt(0);
+        const counter = content.querySelector('.counter-text');
+        
+        // If cursor is before or inside counter, prevent default and move cursor after counter
+        if (counter) {
+            const counterRange = document.createRange();
+            counterRange.selectNode(counter);
+            
+            if (range.compareBoundaryPoints(Range.START_TO_END, counterRange) <= 0) {
+                e.preventDefault();
+                const newRange = document.createRange();
+                newRange.setStartAfter(counter);
+                newRange.collapse(true);
+                selection.removeAllRanges();
+                selection.addRange(newRange);
+                return false;
+            }
+        }
+        
+        tabKeyHandler(e);
     });
 
-    document.getElementById('loadFile').addEventListener('change', (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const data = e.target.result.split('\n');
-                const fileName = data.shift().trim();
-                document.getElementById('fileName').value = fileName;
-                document.getElementById('appContainer').innerHTML = '';
-                data.forEach(line => {
-                    if (line.trim()) {
-                        const parts = line.split(',');
-                        let x, y, width, height, creationDate, content, decodedContent;
-                        if (parts.length >= 6) {
-                            [x, y, width, height, creationDate, ...contentParts] = parts;
-                            content = contentParts.join(',');
-                            decodedContent = decodeHtml(content).replace(/&#44;/g, ',');
-                            creationDate = decodeHtml(creationDate);
-                        } else {
-                            [x, y, width, height, ...contentParts] = parts;
-                            content = contentParts.join(',');
-                            decodedContent = decodeHtml(content).replace(/&#44;/g, ',');
-                            const date = new Date();
-                            const hours = date.getHours();
-                            const minutes = date.getMinutes();
-                            const formattedMinutes = minutes.toString().padStart(2, '0');
-                            const day = date.getDate();
-                            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                            const month = months[date.getMonth()];
-                            const year = date.getFullYear() % 100;
-                            creationDate = `${hours}:${formattedMinutes} ${day}${month}${year}`;
-                        }
-                        const note = createNoteBox(
-                            parseInt(x), 
-                            parseInt(y), 
-                            decodedContent, 
-                            parseInt(width), 
-                            parseInt(height)
-                        );
-                        const dateSpan = note.querySelector('.drag-handle span');
-                        if (dateSpan) {
-                            dateSpan.textContent = creationDate;
-                        }
-                    }
+    // Handle mouse clicks and selection
+    content.addEventListener('mousedown', (e) => {
+        const counter = content.querySelector('.counter-text');
+        if (counter) {
+            const rect = counter.getBoundingClientRect();
+            // If click is before or on counter, prevent default and set cursor after counter
+            if (e.clientX <= rect.right) {
+                e.preventDefault();
+                requestAnimationFrame(() => {
+                    const selection = window.getSelection();
+                    const range = document.createRange();
+                    range.setStartAfter(counter);
+                    range.collapse(true);
+                    selection.removeAllRanges();
+                    selection.addRange(range);
                 });
-            };
-            reader.readAsText(file);
+            }
         }
     });
 
-    function encodeHtml(str) {
-        return str.replace(/&/g, '&amp;')
-                  .replace(/</g, '&lt;')
-                  .replace(/>/g, '&gt;')
-                  .replace(/"/g, '&quot;')
-                  .replace(/'/g, '&#39;')
-                  .replace(/,/g, '&#44;');
+    // Create the counter span with a specific class
+    function createCounterSpan(number) {
+        const counterText = document.createElement('span');
+        counterText.className = 'counter-text';
+        counterText.contentEditable = false;
+        counterText.textContent = `#${number} `;
+        counterText.style.position = 'absolute';
+        counterText.style.left = '8.5px';
+        counterText.style.top = '-3px';
+        counterText.style.userSelect = 'none';
+        counterText.style.color = '#6c6c6c'; 
+        counterText.style.fontSize= '15px';
+        return counterText;
     }
 
-    function decodeHtml(str) {
-        return str.replace(/&amp;/g, '&')
-                  .replace(/&lt;/g, '<')
-                  .replace(/&gt;/g, '>')
-                  .replace(/&quot;/g, '"')
-                  .replace(/&#39;/g, "'")
-                  .replace(/&#44;/g, ',');
-    }
-
-    function saveFunction() {
-        alert("Save function triggered!");
-    }
-
-    function loadFunction() {
-        alert("Load function triggered!");
-    }
-
-    function handleShortcut(event) {
-        if (event.ctrlKey && event.shiftKey && event.key === 'S') {
-            event.preventDefault();
-            saveFunction();
+    // Handle content initialization
+    if (contentText) {
+        // Set the content
+        content.innerHTML = decodeHtml(contentText);
+        
+        // Check if counter already exists in loaded content
+        if (!content.querySelector('.counter-text')) {
+            // If no counter exists, add it
+            const counterSpan = createCounterSpan(boxCounter);
+            content.insertBefore(counterSpan, content.firstChild);
         }
-        if (event.ctrlKey && event.shiftKey && event.key === 'L') {
-            event.preventDefault();
-            loadFunction();
-        }
+    } else {
+        // For new notes, just add the counter
+        const counterSpan = createCounterSpan(boxCounter);
+        content.appendChild(counterSpan);
     }
 
-    document.addEventListener("keydown", handleShortcut);
-</script>
+    boxCounter++;  // Increment global counter for the next box
 
-<script>
+    const resizeHandle = document.createElement('div');
+    resizeHandle.className = 'resize-handle';
+
+    note.appendChild(resizeHandle);
+    note.appendChild(dragHandle);
+    note.appendChild(content);
+
+    document.getElementById('appContainer').appendChild(note);
+    makeDraggable(note, dragHandle);
+
+    setTimeout(() => {
+        content.focus();
+        placeCaretAtEnd(content);
+        
+        // Rebind image thumbnails after note creation
+        rebindThumbs();
+    }, 0);
+
+    autoResize(content);
+
+    // Resize functionality for the resize handle
+    let isResizing = false;
+    let startX, startWidth;
+
+    resizeHandle.addEventListener('mousedown', (e) => {
+        isResizing = true;
+        startX = e.clientX;
+        startWidth = parseInt(note.style.width);
+        document.body.style.cursor = 'w-resize';
+        e.preventDefault();
+    });
+
+    const onMouseMove = (e) => {
+        if (isResizing) {
+            const newWidth = startWidth + (e.clientX - startX);
+            note.style.width = `${Math.max(newWidth, 100)}px`;
+            expandContainer({ target: note });
+            autoResize(content);
+        }
+    };
+
+    const onMouseUp = () => {
+        if (isResizing) {
+            isResizing = false;
+            document.body.style.cursor = '';
+        }
+    };
+
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+
+    return note;
+}
+
+// Adjust existing removeIfEmpty logic to handle counter updates
+function checkAndRemoveIfEmpty(note) {
+    const content = note.querySelector('.content');
+    const strippedContent = content.innerHTML.replace(/<br\s*\/?>|&nbsp;/g, '').trim();
+    
+    // If the note is empty (except for counter), remove it and update counters
+    const counterText = content.querySelector('.counter-text');
+    const contentWithoutCounter = strippedContent.replace(counterText.outerHTML, '').trim();
+    
+    if (!contentWithoutCounter) {
+        note.remove(); // Remove the note element
+        updateBoxCounters(); // Update counters for remaining boxes
+    }
+}
+
+// Function to update box counters for all remaining boxes
+function updateBoxCounters() {
+    let currentCounter = 1;
+    document.querySelectorAll('.note .content .counter-text').forEach(counter => {
+        counter.textContent = `#${currentCounter}        `;
+        currentCounter++;
+    });
+    boxCounter = currentCounter; // Set next box counter to the updated value
+}
+
+// Auto-resize function to adjust height based on content
+function autoResize(content) {
+    // Reset height for accurate measurement
+    content.style.height = 'auto';
+
+    // Set new height strictly based on scrollHeight
+    const newHeight = Math.max(content.scrollHeight, parseFloat(window.getComputedStyle(content).minHeight) || 0);
+    
+    // Apply the new height to the content
+    content.style.height = `${newHeight+3}px`;
+    
+    // Adjust the parent container if it exists
+    if (content.parentElement) {
+        content.parentElement.style.height = `${newHeight}px`;
+    }
+}
+
+        // Function to place the caret at the end of a contentEditable div
+        function placeCaretAtEnd(el) {
+            const range = document.createRange();
+            const selection = window.getSelection();
+            range.selectNodeContents(el);
+            range.collapse(false);  // Collapse range to end
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
+
+        const resizeObserver = new ResizeObserver((entries) => {
+          entries.forEach(entry => {
+            const note = entry.target;  // The note that is being resized
+            const content = note.querySelector('.content');  // Content inside the note
+            autoResize(content);  // Adjust height based on new width
+          });
+        });
+
+        function adjustHeight(event) {
+            const content = event.target;
+            content.style.height = 'auto';
+            content.parentElement.style.height = `${content.scrollHeight + 10}px`;
+        }
+
+        function removeIfEmpty(event) {
+            const content = event.target;
+
+            // Remove non-visible characters or elements like <br> or &nbsp;
+            const strippedContent = content.innerHTML.replace(/<br\s*\/?>|&nbsp;/g, '').trim();
+
+            // If the stripped content is empty, remove the note
+            if (!strippedContent) {
+                content.parentElement.remove();
+            }
+        }
+
+        function removeEmptyNotes() {
+            const notes = document.querySelectorAll('.note');
+            notes.forEach(note => {
+                const content = note.querySelector('.content');
+
+                // Same logic to check if content is effectively empty
+                const strippedContent = content.innerHTML.replace(/<br\s*\/?>|&nbsp;/g, '').trim();
+                if (!strippedContent) {
+                    note.remove();
+                }
+            });
+        }
+
+        function expandContainer(event) {
+            const note = event.target;
+            const rect = note.getBoundingClientRect();
+            const container = document.getElementById('appContainer');
+            if (rect.right > container.clientWidth || rect.bottom > container.clientHeight) {
+                container.style.width = `${Math.max(container.clientWidth, rect.right + 50)}px`;
+                container.style.height = `${Math.max(container.clientHeight, rect.bottom + 50)}px`;
+            }
+        }
+
+        function makeDraggable(element, handle) {
+            let isDragging = false;
+            let startX, startY, startLeft, startTop;
+
+            handle.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = parseInt(element.style.left);
+                startTop = parseInt(element.style.top);
+
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+                e.preventDefault();
+            });
+
+            function onMouseMove(e) {
+                if (!isDragging) return;
+                element.style.left = `${startLeft + (e.clientX - startX)}px`;
+                element.style.top = `${startTop + (e.clientY - startY)}px`;
+            }
+
+            function onMouseUp() {
+                isDragging = false;
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+                expandContainer({ target: element });
+            }
+        }
+        
+function adjustFontSize(action) {
+    const selection = window.getSelection();
+    if (selection.rangeCount > 0) {
+        const range = selection.getRangeAt(0);
+        
+        // Find existing span or create new one
+        let span;
+        const existingSpan = range.commonAncestorContainer.parentElement;
+        if (existingSpan && existingSpan.tagName === 'SPAN') {
+            span = existingSpan;
+        } else {
+            span = document.createElement('span');
+            span.style.whiteSpace = 'pre-wrap';
+            range.surroundContents(span);
+        }
+        
+        // Get the current font size
+        const currentSize = window.getComputedStyle(span).fontSize;
+        const newSize = action === 'increase' 
+            ? (parseInt(currentSize) + 2) 
+            : (parseInt(currentSize) - 2);
+        
+        // Store the original line height ratio
+        const computedStyle = window.getComputedStyle(span);
+        const originalLineHeightRatio = parseFloat(computedStyle.lineHeight) / parseFloat(computedStyle.fontSize) || 1.2;
+        
+        // Apply new font size and adjust line height proportionally
+        span.style.fontSize = `${newSize}px`;
+        span.style.lineHeight = `${newSize * originalLineHeightRatio}px`;
+        
+        // Adjust vertical margins proportionally
+        if (computedStyle.marginTop !== '0px') {
+            const marginTopRatio = parseFloat(computedStyle.marginTop) / parseFloat(currentSize);
+            span.style.marginTop = `${newSize * marginTopRatio}px`;
+        }
+        if (computedStyle.marginBottom !== '0px') {
+            const marginBottomRatio = parseFloat(computedStyle.marginBottom) / parseFloat(currentSize);
+            span.style.marginBottom = `${newSize * marginBottomRatio}px`;
+        }
+        
+        // Reselect the text
+        const newRange = document.createRange();
+        const spanTextNode = span.firstChild;
+        if (spanTextNode) {
+            newRange.setStart(spanTextNode, 0);
+            newRange.setEnd(spanTextNode, spanTextNode.length);
+        }
+        selection.removeAllRanges();
+        selection.addRange(newRange);
+        
+        // Get the editable container and resize it
+        const editableContainer = document.querySelector('[contenteditable="true"]');
+        if (editableContainer) {
+            // Wait for the DOM to update
+            requestAnimationFrame(() => {
+                autoResize(editableContainer);
+            });
+            
+            // Double-check the size after a short delay to catch any delayed updates
+            setTimeout(() => {
+                autoResize(editableContainer);
+            }, 50);
+        }
+    }
+}
+
+// Utility function to clean up nested spans (call this periodically if needed)
+function cleanupNestedSpans() {
+    const editableContainer = document.querySelector('[contenteditable="true"]');
+    if (!editableContainer) return;
+    
+    const nestedSpans = editableContainer.querySelectorAll('span span');
+    nestedSpans.forEach(span => {
+        // Transfer styles to parent span
+        const parentSpan = span.parentElement;
+        if (parentSpan.tagName === 'SPAN') {
+            parentSpan.style.fontSize = span.style.fontSize;
+            parentSpan.style.lineHeight = span.style.lineHeight;
+            // Unwrap the nested span
+            while (span.firstChild) {
+                parentSpan.insertBefore(span.firstChild, span);
+            }
+            span.remove();
+        }
+    });
+}
+
+const box = document.getElementById("appContainer");
+
+box.addEventListener("keydown", function(e) {
+    if (e.key === "Tab") {
+        e.preventDefault();  // Prevent the default tab behavior
+
+        // For a textarea
+        const start = this.selectionStart;
+        const end = this.selectionEnd;
+
+        // Insert four spaces at the cursor position
+        this.value = this.value.substring(0, start) + "    " + this.value.substring(end);
+
+        // Move cursor after the inserted spaces
+        this.selectionStart = this.selectionEnd = start + 4;
+    }
+});
+
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            const notes = document.querySelectorAll('.note');
+            const fileName = document.getElementById('fileName').value.trim() || 'Untitled'; // Default to 'Untitled' if no name is entered
+            
+            // Get the current date and time in the format 'YYYY-MM-DD_HH-MM'
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0'); // Add leading zero for single digits
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            // Format the date and time to append to the file name
+            const dateTimePostfix = `${year}-${month}-${day}_${hours}-${minutes}`;
+            
+            // Combine the file name with the date and time
+            const finalFileName = `${fileName}_${dateTimePostfix}`;
+            
+            const boxOffsetX = 10;
+            const boxOffsetY = 21;
+
+            let data = `${fileName}\n`; // Add the file name at the top of the saved data
+            
+            notes.forEach(note => {
+                const content = note.querySelector('.content').innerHTML.trim();
+                if (content) {
+                    const left = parseFloat(note.style.left.replace('px', ''));
+                    const top = parseFloat(note.style.top.replace('px', ''));
+                    const width = parseFloat(note.style.width.replace('px', ''));
+                    const height = parseFloat(note.style.height.replace('px', ''));
+                    
+                    const creationDate = note.querySelector('.drag-handle span').textContent;
+                    
+                    const adjustedLeft = left + boxOffsetX;
+                    const adjustedTop = top + boxOffsetY;
+                    
+                    // Save the positions, dimensions, and content
+                    data += `${adjustedLeft},${adjustedTop},${width},${height},${creationDate},${encodeHtml(content)}\n`;
+                }
+            });
+            
+            const blob = new Blob([data], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${finalFileName}.txt`; // Save file with the name + dateTimePostfix
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+// Load functionality
+document.getElementById('loadBtn').addEventListener('click', () => {
+    document.getElementById('loadFile').click();
+});
+
+document.getElementById('loadFile').addEventListener('change', (event) => {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const data = e.target.result.split('\n');
+            const fileName = data.shift().trim();
+            document.getElementById('fileName').value = fileName;
+            document.getElementById('appContainer').innerHTML = '';
+
+            data.forEach(line => {
+                if (line.trim()) {
+                    // Try to split the line into parts
+                    const parts = line.split(',');
+                    let x, y, width, height, creationDate, content, decodedContent;
+
+                    if (parts.length >= 6) {
+                        // New format with creation date
+                        [x, y, width, height, creationDate, ...contentParts] = parts;
+                        content = contentParts.join(','); // Rejoin any remaining parts as content
+                        decodedContent = decodeHtml(content).replace(/&#44;/g, ',');
+                        creationDate = decodeHtml(creationDate);
+                    } else {
+                        // Old format without creation date
+                        [x, y, width, height, ...contentParts] = parts;
+                        content = contentParts.join(','); // Rejoin any remaining parts as content
+                        decodedContent = decodeHtml(content).replace(/&#44;/g, ',');
+                        
+                        // Generate a creation date for old files
+                        const date = new Date();
+                        const hours = date.getHours();
+                        const minutes = date.getMinutes();
+                        const formattedMinutes = minutes.toString().padStart(2, '0');
+                        const day = date.getDate();
+                        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        const month = months[date.getMonth()];
+                        const year = date.getFullYear() % 100;
+                        creationDate = `${hours}:${formattedMinutes} ${day}${month}${year}`;
+                    }
+
+                    // Create note with parsed data
+                    const note = createNoteBox(
+                        parseInt(x), 
+                        parseInt(y), 
+                        decodedContent, 
+                        parseInt(width), 
+                        parseInt(height)
+                    );
+
+                    // Update the creation date in the dragHandle
+                    const dateSpan = note.querySelector('.drag-handle span');
+                    if (dateSpan) {
+                        dateSpan.textContent = creationDate;
+                    }
+                }
+            });
+
+            // After loading all content, rebuild images array and rebind thumbs
+            document.querySelectorAll('.thumb').forEach(thumb => {
+                const src = thumb.dataset.src;
+                if (src && !images.includes(src)) {
+                    images.push(src);
+                }
+            });
+            rebindThumbs();
+        };
+        reader.readAsText(file);
+    }
+});
+
+// Add event listeners to prevent deselection on button clicks
+document.getElementById('increaseFontBtn')?.addEventListener('mousedown', function(e) {
+    e.preventDefault();
+});
+
+document.getElementById('decreaseFontBtn')?.addEventListener('mousedown', function(e) {
+    e.preventDefault();
+});
+
+        // Helper function to encode HTML content to avoid issues with entities like &nbsp;
+        function encodeHtml(str) {
+            return str.replace(/&/g, '&amp;')
+                      .replace(/</g, '&lt;')
+                      .replace(/>/g, '&gt;')
+                      .replace(/"/g, '&quot;')
+                      .replace(/'/g, '&#39;')
+                      .replace(/,/g, '&#44;');  // Escaping commas for CSV-like format
+        }
+
+        // Helper function to decode HTML content back
+        function decodeHtml(str) {
+            return str.replace(/&amp;/g, '&')
+                      .replace(/&lt;/g, '<')
+                      .replace(/&gt;/g, '>')
+                      .replace(/&quot;/g, '"')
+                      .replace(/&#39;/g, "'")
+                      .replace(/&#44;/g, ',');  // Decode escaped commas
+        }
+
+        function saveFunction() {
+            alert("Save function triggered!");
+            // Add your save logic here
+        }
+
+        function loadFunction() {
+            alert("Load function triggered!");
+            // Add your load logic here
+        }
+
+        function handleShortcut(event) {
+            // Check if Ctrl + Shift + S is pressed for saving
+            if (event.ctrlKey && event.shiftKey && event.key === 'S') {
+                event.preventDefault();
+                saveFunction();
+            }
+
+            // Check if Ctrl + Shift + L is pressed for loading
+            if (event.ctrlKey && event.shiftKey && event.key === 'L') {
+                event.preventDefault();
+                loadFunction();
+            }
+        }
+
+        // Add event listener for keydown to detect shortcuts
+        document.addEventListener("keydown", handleShortcut);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            rebindThumbs();
+        });
+    </script>
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <script>
 document.addEventListener('DOMContentLoaded', function () {
     const viewSummaryBtn = document.getElementById('viewSummaryBtn');
     const noteBoxIdsInput = document.getElementById('noteBoxIds');
@@ -1186,16 +1514,24 @@ document.addEventListener('DOMContentLoaded', function () {
         const input = noteBoxIdsInput.value.trim();
         const notes = document.querySelectorAll('.note');
         summaries = [];
+
+        // Parse input and set defaults
         const parsedInput = parseInput(input, notes.length);
+
+        // Collect summaries based on range and filters
         notes.forEach((note, index) => {
             const noteNumber = index + 1;
             if (noteNumber >= parsedInput.start && noteNumber <= parsedInput.end) {
                 const content = note.querySelector('.content');
                 let contentToShow = [];
+
+                // Add highlights if specified or if no specific filter
                 if (parsedInput.includeHighlights) {
                     const highlights = groupHighlightedText(content);
                     contentToShow.push(...highlights.map(h => ({ type: 'highlight', content: h })));
                 }
+
+                // Add sentences if specified or if no specific filter
                 if (parsedInput.includeSentences) {
                     const sentences = extractSentences(content);
                     contentToShow.push(...sentences.map((s, i) => ({
@@ -1203,6 +1539,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         content: s
                     })));
                 }
+
                 if (contentToShow.length > 0) {
                     summaries.push({
                         noteNumber,
@@ -1211,10 +1548,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         });
+
         if (summaries.length === 0) {
             alert('No matching notes found.');
             return;
         }
+
         currentNoteIndex = 0;
         currentSentenceIndex = 0;
         showSummary();
@@ -1227,13 +1566,16 @@ document.addEventListener('DOMContentLoaded', function () {
             includeHighlights: true,
             includeSentences: true
         };
+
         if (!input) {
             return result;
         }
+
         if (input.includes('h') || input.includes('s')) {
             result.includeHighlights = input.includes('h');
             result.includeSentences = input.includes('s');
         }
+
         const rangeMatch = input.match(/^(\d+)?-?(\d+)?/);
         if (rangeMatch) {
             if (rangeMatch[1]) {
@@ -1247,104 +1589,175 @@ document.addEventListener('DOMContentLoaded', function () {
                 result.start = result.end = Math.min(parseInt(rangeMatch[1], 10), totalNotes);
             }
         }
+
         return result;
     }
 
-    function removeNoteNumberPrefix(node) {
-        if (node.nodeType === Node.ELEMENT_NODE && node.matches('.counter-text')) {
-            return '';
+function removeNoteNumberPrefix(node) {
+    if (node.nodeType === Node.ELEMENT_NODE && node.matches('.counter-text')) {
+        return '';
+    }
+    if (node.nodeType === Node.TEXT_NODE) {
+        return node.textContent.replace(/^#\s*\d+\s*/, '');
+    }
+    return node.outerHTML;
+}
+
+function groupHighlightedText(content) {
+    const highlightedTexts = [];
+    
+    // Clone the content to avoid modifying the original
+    const contentClone = content.cloneNode(true);
+    
+    // Remove counter-text from clone only
+    const counterText = contentClone.querySelector('.counter-text');
+    if (counterText) {
+        counterText.remove();
+    }
+    
+    // Handle highlighted text in the clone
+    const highlightedNodes = contentClone.querySelectorAll(
+        '[style*="background-color"], [style*="font-size"], [style*="color"], strike, b, font[color]'
+    );
+    
+    highlightedNodes.forEach(node => {
+        // Avoid nested highlight collections
+        if (node.querySelector('[style*="background-color"], [style*="font-size"], [style*="color"], strike, b, font[color]')) {
+            return;
         }
-        if (node.nodeType === Node.TEXT_NODE) {
-            return node.textContent.replace(/^#\s*\d+\s*/, '');
-        }
-        return node.outerHTML;
+        highlightedTexts.push(node.outerHTML);
+    });
+
+    return highlightedTexts;
+}
+
+function extractSentences(content) {
+    // Create a deep clone to manipulate
+    const workingContent = content.cloneNode(true);
+    
+    // Remove counter-text from clone only
+    const counterText = workingContent.querySelector('.counter-text');
+    if (counterText) {
+        counterText.remove();
     }
 
-    function groupHighlightedText(content) {
-        const highlightedTexts = [];
-        const contentClone = content.cloneNode(true);
-        const counterText = contentClone.querySelector('.counter-text');
-        if (counterText) {
-            counterText.remove();
+    // Function to extract sentences with HTML formatting
+    function extractFormattedSentences(element) {
+        // Convert to string, preserving HTML
+        let htmlContent = element.innerHTML
+            .replace(/\s+/g, ' ')
+            .trim();
+        
+        // Split sentences while preserving HTML
+        const sentenceRegex = /(?<=[.!?])\s*(?=<|\w)/g;
+        const sentences = htmlContent.split(sentenceRegex)
+            .map(s => s.trim())
+            .filter(s => s.length > 0 && /[a-zA-Z]/.test(s));
+        
+        return sentences;
+    }
+
+    let allSentences = [];
+    
+    // Process divs if they exist
+    const divs = workingContent.querySelectorAll('div');
+    if (divs.length > 0) {
+        // Process content before first div
+        let preFirstDivContent = document.createElement('div');
+        let sibling = workingContent.firstChild;
+        while (sibling && sibling.nodeName !== 'DIV') {
+            preFirstDivContent.appendChild(sibling.cloneNode(true));
+            sibling = sibling.nextSibling;
         }
-        const highlightedNodes = contentClone.querySelectorAll(
-            '[style*="background-color"], [style*="font-size"], [style*="color"], strike, b, font[color]'
-        );
-        highlightedNodes.forEach(node => {
-            if (node.querySelector('[style*="background-color"], [style*="font-size"], [style*="color"], strike, b, font[color]')) {
-                return;
-            }
-            highlightedTexts.push(node.outerHTML);
+        
+        // Extract sentences from pre-div content
+        const preFirstDivSentences = extractFormattedSentences(preFirstDivContent);
+        allSentences.push(...preFirstDivSentences);
+        
+        // Process each div
+        divs.forEach(div => {
+            const sentences = extractFormattedSentences(div);
+            allSentences.push(...sentences);
         });
-        return highlightedTexts;
+    } else {
+        // If no divs, process entire content
+        allSentences = extractFormattedSentences(workingContent);
+    }
+    
+    // Remove empty sentences
+    allSentences = allSentences.filter(s => s.length > 0);
+    
+    // Handle edge cases
+    if (allSentences.length === 0) return [];
+    if (allSentences.length === 1) return [allSentences[0]];
+    if (allSentences.length === 2) return [allSentences[0], allSentences[1], allSentences[1]];
+    
+    // Return first, middle, and last sentences
+    return [
+        allSentences[0],
+        allSentences[Math.floor(allSentences.length / 2)],
+        allSentences[allSentences.length - 1]
+    ];
+}
+
+function parseInput(input, totalNotes) {
+    const result = {
+        start: 1,
+        end: totalNotes,
+        includeHighlights: true,
+        includeSentences: true
+    };
+
+    if (!input) return result;
+
+    // Check for highlight/sentence filters
+    if (input.includes('h') || input.includes('s')) {
+        result.includeHighlights = input.includes('h');
+        result.includeSentences = input.includes('s');
     }
 
-    function extractSentences(content) {
-        const workingContent = content.cloneNode(true);
-        const counterText = workingContent.querySelector('.counter-text');
-        if (counterText) {
-            counterText.remove();
+    // Parse note range
+    const rangeMatch = input.match(/^(\d+)?-?(\d+)?/);
+    if (rangeMatch) {
+        if (rangeMatch[1]) {
+            result.start = Math.min(parseInt(rangeMatch[1], 10), totalNotes);
         }
-        function extractFormattedSentences(element) {
-            let htmlContent = element.innerHTML
-                .replace(/\s+/g, ' ')
-                .trim();
-            const sentenceRegex = /(?<=[.!?])\s*(?=<|\w)/g;
-            const sentences = htmlContent.split(sentenceRegex)
-                .map(s => s.trim())
-                .filter(s => s.length > 0 && /[a-zA-Z]/.test(s));
-            return sentences;
+        if (rangeMatch[2]) {
+            result.end = Math.min(parseInt(rangeMatch[2], 10), totalNotes);
+        } else if (rangeMatch[1] && input.includes('-')) {
+            result.end = totalNotes;
+        } else if (rangeMatch[1] && !input.includes('-')) {
+            result.start = result.end = Math.min(parseInt(rangeMatch[1], 10), totalNotes);
         }
-        let allSentences = [];
-        const divs = workingContent.querySelectorAll('div');
-        if (divs.length > 0) {
-            let preFirstDivContent = document.createElement('div');
-            let sibling = workingContent.firstChild;
-            while (sibling && sibling.nodeName !== 'DIV') {
-                preFirstDivContent.appendChild(sibling.cloneNode(true));
-                sibling = sibling.nextSibling;
-            }
-            const preFirstDivSentences = extractFormattedSentences(preFirstDivContent);
-            allSentences.push(...preFirstDivSentences);
-            divs.forEach(div => {
-                const sentences = extractFormattedSentences(div);
-                allSentences.push(...sentences);
-            });
-        } else {
-            allSentences = extractFormattedSentences(workingContent);
-        }
-        allSentences = allSentences.filter(s => s.length > 0);
-        if (allSentences.length === 0) return [];
-        if (allSentences.length === 1) return [allSentences[0]];
-        if (allSentences.length === 2) return [allSentences[0], allSentences[1], allSentences[1]];
-        return [
-            allSentences[0],
-            allSentences[Math.floor(allSentences.length / 2)],
-            allSentences[allSentences.length - 1]
-        ];
     }
 
-    function displaySentence() {
-        if (summaries.length === 0) return;
-        const currentNote = summaries[currentNoteIndex];
-        const currentItem = currentNote.content[currentSentenceIndex];
-        noteInfo.textContent = `Note Box #${currentNote.noteNumber}`;
-        switch (currentItem.type) {
-            case 'highlight':
-                sentenceType.textContent = 'Highlighted';
-                break;
-            case 'first':
-                sentenceType.textContent = 'First Sentence';
-                break;
-            case 'middle':
-                sentenceType.textContent = 'Middle Sentence';
-                break;
-            case 'last':
-                sentenceType.textContent = 'Last Sentence';
-                break;
-        }
-        summaryContent.innerHTML = currentItem.content || 'No content available.';
+    return result;
+}
+
+function displaySentence() {
+    if (summaries.length === 0) return;
+
+    const currentNote = summaries[currentNoteIndex];
+    const currentItem = currentNote.content[currentSentenceIndex];
+
+    noteInfo.textContent = `Note Box #${currentNote.noteNumber}`;
+    switch (currentItem.type) {
+        case 'highlight':
+            sentenceType.textContent = 'Highlighted';
+            break;
+        case 'first':
+            sentenceType.textContent = 'First Sentence';
+            break;
+        case 'middle':
+            sentenceType.textContent = 'Middle Sentence';
+            break;
+        case 'last':
+            sentenceType.textContent = 'Last Sentence';
+            break;
     }
+
+    summaryContent.innerHTML = currentItem.content || 'No content available.';
+}
 
     function showSummary() {
         summaryOverlay.style.display = 'block';
@@ -1354,10 +1767,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function nextSentence() {
         const currentNote = summaries[currentNoteIndex];
         currentSentenceIndex++;
+
         if (currentSentenceIndex >= currentNote.content.length) {
             currentSentenceIndex = 0;
             currentNoteIndex = (currentNoteIndex + 1) % summaries.length;
         }
+
         displaySentence();
     }
 
@@ -1368,6 +1783,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             currentSentenceIndex--;
         }
+
         displaySentence();
     }
 
@@ -1375,6 +1791,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (summaries.length === 0) return;
         displaySentence();
         if (intervalId) clearInterval(intervalId);
+
         intervalId = setInterval(() => {
             nextSentence();
         }, calculateDisplayTime());
@@ -1384,6 +1801,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const currentNote = summaries[currentNoteIndex];
         const sentence = currentNote.content[currentSentenceIndex].content || '';
         const wordCount = sentence.replace(/<[^>]*>/g, '').split(' ').length;
+
         return wordCount <= 10 ? 3000 : 5000;
     }
 
@@ -1402,129 +1820,171 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+
+
+
+
+
+
 <script>
-    let speed = 300;
-    let timer;
-    let isPaused = false;
-    let sentences = [];
-    let sentenceIndex = 0;
-    let wordIndex = 0;
-    let waitTime = 300;
+    
+let speed = 300; // Words per minute
+let timer;
+let isPaused = false;
+let sentences = [];
+let sentenceIndex = 0;
+let wordIndex = 0;
+let waitTime = 300; // Wait time for new sentences in milliseconds
 
-    function startSpeedReading(button) {
-        const note = button.closest('.note');
-        const content = note.querySelector('.content').innerHTML.trim();
-        if (!content) {
-            alert("This note is empty!");
-            return;
-        }
-        const cleanedContent = cleanHTMLContent(content);
-        sentences = cleanedContent.split(/(?<=[.;?!:])\s+/);
-        sentenceIndex = 0;
-        wordIndex = 0;
-        document.getElementById('speedReadingOverlay').style.display = 'block';
-        document.getElementById('progressBar').style.width = '0%';
-        document.getElementById('speedReadingContent').innerHTML = '';
-        startSentenceDisplay();
-        document.addEventListener('keydown', handleKeyPress);
-    }
+function startSpeedReading(button) {
+  const note = button.closest('.note');
+  const content = note.querySelector('.content').innerHTML.trim();
+  if (!content) {
+    alert("This note is empty!");
+    return;
+  }
 
-    function cleanHTMLContent(html) {
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = html;
-        return tempDiv.innerHTML
-            .replace(/<\/?div>/g, '\n')
-            .replace(/<[^>]*>/g, '')
-            .replace(/&nbsp;/g, ' ')
-            .replace(/&amp;/g, '&')
-            .replace(/&lt;/g, '<')
-            .replace(/&gt;/g, '>')
-            .trim();
-    }
+  // Split content into sentences
+  const cleanedContent = cleanHTMLContent(content);
+  sentences = cleanedContent.split(/(?<=[.;?!:])\s+/);
+  sentenceIndex = 0;
+  wordIndex = 0;
 
-    function startSentenceDisplay() {
-        const displayWord = () => {
-            if (!isPaused && sentenceIndex < sentences.length) {
-                const contentDiv = document.getElementById('speedReadingContent');
-                contentDiv.innerHTML = '';
-                const visibleAreaWidth = contentDiv.offsetWidth;
-                const focusCenterX = visibleAreaWidth * 0.40;
-                const words = sentences[sentenceIndex].split(/\s+/);
-                const wordContainer = document.createElement('div');
-                wordContainer.style.display = 'flex';
-                wordContainer.style.alignItems = 'center';
-                wordContainer.style.justifyContent = 'flex-start';
-                wordContainer.style.width = '100%';
-                wordContainer.style.position = 'relative';
-                wordContainer.style.transform = `translateX(${focusCenterX}px)`;
-                for (let i = wordIndex; i < Math.min(words.length, wordIndex + 20); i++) {
-                    const wordElement = document.createElement('span');
-                    wordElement.className = 'word';
-                    wordElement.textContent = words[i];
-                    wordElement.style.marginRight = '10px';
-                    if (i === wordIndex) {
-                        wordElement.classList.add('in-focus');
-                        wordElement.style.color = '#9f9f9f';
-                    } else {
-                        wordElement.style.color = '#383838';
-                    }
-                    wordContainer.appendChild(wordElement);
-                }
-                contentDiv.appendChild(wordContainer);
-                const totalWords = sentences.reduce((sum, sentence) => sum + sentence.split(/\s+/).length, 0);
-                const completedWords = sentences.slice(0, sentenceIndex).reduce((sum, sentence) => sum + sentence.split(/\s+/).length, 0) + wordIndex;
-                const progress = (completedWords / totalWords) * 100;
-                document.getElementById('progressBar').style.width = `${progress}%`;
-                wordIndex++;
-                if (wordIndex >= words.length) {
-                    clearInterval(timer);
-                    setTimeout(() => {
-                        contentDiv.innerHTML = '';
-                        setTimeout(() => {
-                            wordIndex = 0;
-                            sentenceIndex++;
-                            startSentenceDisplay();
-                        }, waitTime);
-                    }, 300);
-                }
-            } else if (sentenceIndex >= sentences.length) {
-                clearInterval(timer);
-                setTimeout(closeSpeedReading, 1000);
-            }
-        };
-        clearInterval(timer);
-        timer = setInterval(displayWord, (60 / speed) * 1000);
-        displayWord();
-    }
+  document.getElementById('speedReadingOverlay').style.display = 'block';
+  document.getElementById('progressBar').style.width = '0%';
+  document.getElementById('speedReadingContent').innerHTML = '';
 
-    function togglePausePlay() {
-        isPaused = !isPaused;
-        const pausePlayBtn = document.getElementById('pausePlayBtn');
-        pausePlayBtn.textContent = isPaused ? '🔘' : '⚫';
-        if (!isPaused) {
-            startSentenceDisplay();
+  // Start displaying sentences
+  startSentenceDisplay();
+
+  document.addEventListener('keydown', handleKeyPress);
+}
+
+// Clean HTML Content and Handle Newlines
+function cleanHTMLContent(html) {
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = html;
+
+  // Replace <div> with newlines and decode HTML entities
+  return tempDiv.innerHTML
+    .replace(/<\/?div>/g, '\n') // Replace <div> and </div> with newlines
+    .replace(/<[^>]*>/g, '') // Remove other HTML tags
+    .replace(/&nbsp;/g, ' ') // Replace non-breaking spaces
+    .replace(/&amp;/g, '&') // Decode ampersands
+    .replace(/&lt;/g, '<') // Decode less-than
+    .replace(/&gt;/g, '>') // Decode greater-than
+    .trim();
+}
+
+function startSentenceDisplay() {
+  const displayWord = () => {
+    if (!isPaused && sentenceIndex < sentences.length) {
+      const contentDiv = document.getElementById('speedReadingContent');
+      contentDiv.innerHTML = ''; // Clear the container for new words
+      const visibleAreaWidth = contentDiv.offsetWidth; // Width of the display area
+      const focusCenterX = visibleAreaWidth * 0.40; // 25% of the display width
+
+      // Split the current sentence into words
+      const words = sentences[sentenceIndex].split(/\s+/);
+
+      // Create a container for consistent word spacing
+      const wordContainer = document.createElement('div');
+      wordContainer.style.display = 'flex';
+      wordContainer.style.alignItems = 'center';
+      wordContainer.style.justifyContent = 'flex-start';
+      wordContainer.style.width = '100%';
+      wordContainer.style.position = 'relative';
+      wordContainer.style.transform = `translateX(${focusCenterX}px)`;
+
+      // Add words to the container
+      for (let i = wordIndex; i < Math.min(words.length, wordIndex + 20); i++) {
+        const wordElement = document.createElement('span');
+        wordElement.className = 'word';
+        wordElement.textContent = words[i];
+        wordElement.style.marginRight = '10px'; // Consistent spacing between words
+
+        if (i === wordIndex) {
+          // Focus word
+          wordElement.classList.add('in-focus');
+          wordElement.style.color = '#9f9f9f'; // Focus word color
         } else {
-            clearInterval(timer);
+          // Future words
+          wordElement.style.color = '#383838'; // Set future words to gray
         }
-    }
 
-    function closeSpeedReading() {
+        wordContainer.appendChild(wordElement);
+      }
+
+      contentDiv.appendChild(wordContainer);
+
+      // Update progress bar
+      const totalWords = sentences.reduce((sum, sentence) => sum + sentence.split(/\s+/).length, 0);
+      const completedWords = sentences.slice(0, sentenceIndex).reduce((sum, sentence) => sum + sentence.split(/\s+/).length, 0) + wordIndex;
+      const progress = (completedWords / totalWords) * 100;
+      document.getElementById('progressBar').style.width = `${progress}%`;
+
+      // Move to the next word or sentence
+      wordIndex++;
+      if (wordIndex >= words.length) {
         clearInterval(timer);
-        document.getElementById('speedReadingOverlay').style.display = 'none';
-        isPaused = false;
-        sentenceIndex = 0;
-        wordIndex = 0;
-        document.removeEventListener('keydown', handleKeyPress);
-        document.getElementById('pausePlayBtn').textContent = '⚫';
-    }
 
-    function handleKeyPress(event) {
-        if (event.code === 'Space') {
-            event.preventDefault();
-            togglePausePlay();
-        }
+        // Briefly show the last focus word, then show a blank screen
+        setTimeout(() => {
+          contentDiv.innerHTML = ''; // Clear the content for the wait time
+          setTimeout(() => {
+            wordIndex = 0;
+            sentenceIndex++;
+            startSentenceDisplay();
+          }, waitTime);
+        }, 300); // Show the last focus word for 300ms before blanking out
+      }
+    } else if (sentenceIndex >= sentences.length) {
+      clearInterval(timer);
+      setTimeout(closeSpeedReading, 1000); // Auto-close after completion
     }
+  };
+
+  clearInterval(timer);
+  timer = setInterval(displayWord, (60 / speed) * 1000);
+  displayWord();
+}
+
+function togglePausePlay() {
+  isPaused = !isPaused;
+
+  const pausePlayBtn = document.getElementById('pausePlayBtn');
+  pausePlayBtn.textContent = isPaused ? '🔘' : '⚫';
+
+  if (!isPaused) {
+    startSentenceDisplay();
+  } else {
+    clearInterval(timer);
+  }
+}
+
+function closeSpeedReading() {
+  clearInterval(timer);
+  document.getElementById('speedReadingOverlay').style.display = 'none';
+  isPaused = false;
+  sentenceIndex = 0;
+  wordIndex = 0;
+  document.removeEventListener('keydown', handleKeyPress);
+
+  // Reset Pause/Play Button
+  document.getElementById('pausePlayBtn').textContent = '⚫';
+}
+
+function handleKeyPress(event) {
+  if (event.code === 'Space') {
+    event.preventDefault(); // Prevent page scrolling
+    togglePausePlay();
+  }
+}
+
+
+
+
+
 </script>
 </body>
-
 </html>
